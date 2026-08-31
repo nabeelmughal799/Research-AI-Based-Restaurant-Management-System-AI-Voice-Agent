@@ -1,0 +1,295 @@
+/* Navbar.css */
+.soup-navbar {
+  background-color: rgba(20, 23, 29, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+  height: 80px;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px !important;
+}
+
+.brand-text {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #fff !important;
+  transition: color 0.3s ease;
+}
+
+.brand-text:hover {
+  color: #d4a373 !important;
+}
+
+.navbar-center {
+  gap: 10px;
+}
+
+/* Nav links styling */
+.nav-item-custom .dropdown-toggle,
+.nav-link-custom {
+  font-family: 'Oswald', sans-serif;
+  color: #a0aec0 !important;
+  font-size: 1rem !important;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 16px !important;
+  transition: all 0.25s ease;
+  background: transparent;
+  border: none;
+}
+
+.nav-item-custom .dropdown-toggle:hover,
+.nav-link-custom:hover,
+.nav-item-custom.show .dropdown-toggle {
+  color: #d4a373 !important;
+}
+
+.dropdown-menu {
+  background-color: #14171d !important;
+  border: 1px solid rgba(212, 163, 115, 0.15) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+  padding: 8px 0 !important;
+  margin-top: 10px !important;
+}
+
+.dropdown-item {
+  color: #a0aec0 !important;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 24px !important;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(212, 163, 115, 0.08) !important;
+  color: #d4a373 !important;
+}
+
+/* Compact, Modern, Advanced Search */
+.navbar-search {
+  position: relative;
+  margin-right: 12px;
+}
+
+.search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-search__input {
+  width: 180px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 0 40px 0 16px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-family: 'Raleway', sans-serif;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.navbar-search__input:focus {
+  width: 240px;
+  background-color: #1a1e26;
+  border-color: #d4a373;
+  box-shadow: 0 0 12px rgba(212, 163, 115, 0.2);
+}
+
+.navbar-search__btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #a0aec0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-search__btn:hover {
+  color: #d4a373;
+}
+
+/* Autocomplete Suggestion Dropdown */
+.search-suggestions {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 320px;
+  background-color: #14171d;
+  border: 1px solid rgba(212, 163, 115, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.search-suggestion-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background-color 0.2s ease;
+}
+
+.search-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.search-suggestion-item:hover {
+  background-color: rgba(212, 163, 115, 0.08);
+}
+
+.suggestion-name {
+  font-family: 'Oswald', sans-serif;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.suggestion-meta {
+  color: #a0aec0;
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+/* Actions panel styling */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Profile button styling */
+.navbar-profile-btn {
+  background: none;
+  border: none;
+  color: #a0aec0;
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  padding: 4px;
+}
+
+.navbar-profile-btn:hover {
+  color: #d4a373;
+  transform: scale(1.05);
+}
+
+/* Cart button styling */
+.add-to-cart-btn {
+  background-color: #d4a373;
+  color: #0c0e12;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e8c9a0;
+  box-shadow: 0 4px 12px rgba(212, 163, 115, 0.3);
+  transform: translateY(-1px);
+}
+
+.add-to-cart-btn.cart-pop {
+  animation: cartPulse 0.45s ease;
+}
+
+.cart-badge {
+  background-color: #e53e3e;
+  color: #fff;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-badge.bump {
+  animation: badgePop 0.35s ease;
+}
+
+@keyframes cartPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.navbar-toggler-custom {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 6px 10px !important;
+}
+
+.navbar-toggler-custom .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+@media (max-width: 991px) {
+  .soup-navbar {
+    height: auto;
+    padding: 12px 0;
+  }
+  .navbar-actions {
+    margin-top: 15px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .navbar-search {
+    margin-right: 0;
+    flex-grow: 1;
+  }
+  .navbar-search__input {
+    width: 100%;
+  }
+  .navbar-search__input:focus {
+    width: 100%;
+  }
+}

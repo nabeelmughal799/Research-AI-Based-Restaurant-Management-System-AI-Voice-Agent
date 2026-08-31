@@ -1,0 +1,435 @@
+/* LandingPage.css — Full Dark Theme */
+.landing-page {
+  min-height: calc(100vh - 80px);
+  background-color: #0c0e12;
+  display: block;
+  font-family: 'Raleway', sans-serif;
+}
+
+/* ── Hero Section ──────────────────────────────────────────── */
+.landing-hero {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  overflow: hidden;
+}
+
+/* Animated background radial glow */
+.landing-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(212, 163, 115, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(212, 163, 115, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+  animation: heroPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes heroPulse {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+/* Subtle dot-grid texture overlay */
+.landing-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+.landing-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+  position: relative;
+  z-index: 1;
+}
+
+.landing-circle {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #d4a373;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(212, 163, 115, 0.25), inset 0 0 20px rgba(212, 163, 115, 0.05);
+  animation: circlePulse 3s ease-in-out infinite alternate;
+  position: relative;
+}
+
+.landing-circle::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(212, 163, 115, 0.4);
+  border-radius: 50%;
+}
+
+@keyframes circlePulse {
+  from { box-shadow: 0 0 15px rgba(212, 163, 115, 0.2); }
+  to   { box-shadow: 0 0 30px rgba(212, 163, 115, 0.4); }
+}
+
+.landing-brand {
+  color: #fff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.landing-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 20px;
+  color: #fff;
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.landing-title strong {
+  font-weight: 700;
+  color: #d4a373;
+}
+
+.landing-subtitle {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 44px;
+  max-width: 500px;
+  color: #a0aec0;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.landing-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 14px 32px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.landing-btn--primary {
+  background-color: #d4a373;
+  color: #0c0e12;
+  border: 2px solid #d4a373;
+}
+
+.landing-btn--primary:hover {
+  background-color: #e8c9a0;
+  border-color: #e8c9a0;
+  color: #0c0e12;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 163, 115, 0.3);
+}
+
+.landing-btn--secondary {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.landing-btn--secondary:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #d4a373;
+  color: #d4a373;
+  transform: translateY(-2px);
+}
+
+.landing-menu-link {
+  position: relative;
+  z-index: 1;
+  color: #a0aec0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.landing-menu-link:hover {
+  color: #d4a373;
+}
+
+/* ── Stats Row ─────────────────────────────────────────────── */
+.landing-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 48px;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d4a373;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ── Signature Section ─────────────────────────────────────── */
+.landing-biryani-section {
+  background-color: #101216;
+  padding: 120px 0;
+  border-top: 1px solid rgba(212, 163, 115, 0.08);
+}
+
+.landing-biryani-image {
+  width: 100%;
+  height: clamp(300px, 45vw, 450px);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(212, 163, 115, 0.1);
+}
+
+.landing-biryani-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+  filter: brightness(0.9);
+}
+
+.landing-biryani-image:hover img {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  color: #d4a373;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-transform: uppercase;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.section-desc {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #a0aec0;
+  margin-bottom: 30px;
+}
+
+/* ── Feature Row beneath Signature Section ─────────────────── */
+.landing-features {
+  background-color: #0c0e12;
+  padding: 80px 0;
+  border-top: 1px solid rgba(212, 163, 115, 0.08);
+}
+
+.feature-card {
+  background-color: #14171d;
+  border: 1px solid rgba(212, 163, 115, 0.08);
+  border-radius: 12px;
+  padding: 30px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(212, 163, 115, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.feature-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background-color: rgba(212, 163, 115, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+  color: #d4a373;
+  transition: background-color 0.3s ease;
+}
+
+.feature-card:hover .feature-icon-wrap {
+  background-color: rgba(212, 163, 115, 0.2);
+}
+
+.feature-card h4 {
+  font-family: 'Oswald', sans-serif;
+  color: #fff;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #a0aec0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Welcome Banner ─────────────────────────────────────── */
+.landing-welcome-banner {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 360px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  animation: welcomeSlideIn 0.55s ease-out forwards;
+  backdrop-filter: blur(16px);
+}
+
+.landing-welcome-banner--user {
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.2), rgba(15, 23, 42, 0.95));
+}
+
+.landing-welcome-banner--guest {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(15, 23, 42, 0.92));
+}
+
+.landing-welcome-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 163, 115, 0.16);
+  color: #f5c78d;
+  font-size: 1.15rem;
+  animation: welcomePulse 2.4s ease-in-out infinite;
+}
+
+.landing-welcome-copy h4 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.landing-welcome-copy p {
+  margin: 0 0 8px;
+  color: #dbe3ec;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.landing-welcome-link {
+  color: #f5c78d;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.landing-welcome-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@keyframes welcomeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .landing-stats {
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .landing-biryani-section {
+    padding: 70px 0;
+  }
+  .landing-welcome-banner {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

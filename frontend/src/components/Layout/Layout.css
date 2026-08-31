@@ -1,0 +1,12 @@
+/* Layout.css */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-top: 80px; /* pushes main content below the fixed top navbar */
+  background-color: #0c0e12;
+}

@@ -1,0 +1,2 @@
+# Research-AI-Based-Restaurant-Management-System-AI-Voice-Agent
+This project is an AI-powered Restaurant Management System with an automated Voice Agent. Built on NestJS, it uses LLMs and speech-to-text to process customer calls and manage orders in real-time. The goal is to automate operations and provide a seamless, 24/7 ordering experience through a cost-effective, scalable, and modern tech stack.

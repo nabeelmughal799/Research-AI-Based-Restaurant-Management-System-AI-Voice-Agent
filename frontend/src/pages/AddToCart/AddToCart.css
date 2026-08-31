@@ -1,0 +1,326 @@
+/* AddToCart.css - Customization Page Styles */
+.atc-custom-page {
+  background-color: #0c0e12;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  font-family: 'Raleway', sans-serif;
+}
+
+.atc-custom-hero {
+  position: relative;
+  background-image: linear-gradient(rgba(12, 14, 18, 0.85), rgba(12, 14, 18, 1)), url('/images/biryani.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0 60px;
+  text-align: center;
+  border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+}
+
+.atc-tag {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  color: #d4a373;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.atc-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-transform: uppercase;
+  color: #fff;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.atc-subtitle {
+  color: #a0aec0;
+  font-size: 1.1rem;
+  font-weight: 300;
+  margin: 0;
+}
+
+.atc-custom-body {
+  margin-top: -30px;
+  position: relative;
+  z-index: 10;
+}
+
+.atc-custom-card {
+  background-color: #14171d;
+  border: 1px solid rgba(212, 163, 115, 0.1);
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.atc-custom-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 30px;
+  margin-bottom: 35px;
+}
+
+.item-avatar-circle {
+  width: 70px;
+  height: 70px;
+  background-color: #d4a373;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0c0e12;
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(212, 163, 115, 0.3);
+}
+
+.item-meta h2 {
+  font-family: 'Oswald', sans-serif;
+  color: #fff;
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.item-meta p {
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.item-base-price {
+  margin-left: auto;
+  text-align: right;
+}
+
+.item-base-price .label {
+  display: block;
+  font-size: 0.8rem;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.item-base-price .price {
+  font-family: 'Oswald', sans-serif;
+  color: #d4a373;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.section-heading {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+.text-gold {
+  color: #d4a373;
+}
+
+/* Additions Grid */
+.additions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.addition-item-card {
+  cursor: pointer;
+  display: block;
+  margin: 0;
+}
+
+.addition-content {
+  background-color: #1a1e26;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.25s ease;
+}
+
+.addition-item-card:hover .addition-content {
+  background-color: #212733;
+  border-color: rgba(212, 163, 115, 0.3);
+}
+
+.addition-item-card.active .addition-content {
+  background-color: rgba(212, 163, 115, 0.06);
+  border-color: #d4a373;
+  box-shadow: 0 0 15px rgba(212, 163, 115, 0.1);
+}
+
+.addition-check-icon {
+  color: #a0aec0;
+  font-size: 1.15rem;
+  transition: color 0.2s ease;
+}
+
+.addition-item-card.active .addition-check-icon {
+  color: #d4a373;
+}
+
+.addition-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.addition-item-card.active .addition-name {
+  color: #fff;
+}
+
+.addition-price {
+  margin-left: auto;
+  color: #d4a373;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Quantity Selector */
+.qty-picker {
+  display: inline-flex;
+  align-items: center;
+  background-color: #1a1e26;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  padding: 6px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.qty-picker-btn {
+  background: none;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.qty-picker-btn:hover {
+  background-color: #d4a373;
+  color: #0c0e12;
+}
+
+.qty-picker-val {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  width: 48px;
+  text-align: center;
+  color: #fff;
+}
+
+/* Price Summary Breakdown */
+.price-breakdown-box {
+  background-color: #1a1e26;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.breakdown-title {
+  font-family: 'Oswald', sans-serif;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #a0aec0;
+}
+
+.breakdown-row.grand-total {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.total-gold {
+  color: #d4a373;
+}
+
+/* CTA Actions */
+.btn-gold {
+  background-color: #d4a373;
+  color: #0c0e12;
+  border: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.btn-gold:hover {
+  background-color: #e8c9a0;
+  color: #0c0e12;
+  box-shadow: 0 5px 15px rgba(212, 163, 115, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-back {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+.btn-back:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #fff;
+}
+
+@media (max-width: 768px) {
+  .atc-custom-card {
+    padding: 24px;
+  }
+  .atc-custom-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .item-base-price {
+    margin-left: 0;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .additions-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-actions {
+    flex-direction: column;
+  }
+  .btn-back {
+    order: 2;
+  }
+}

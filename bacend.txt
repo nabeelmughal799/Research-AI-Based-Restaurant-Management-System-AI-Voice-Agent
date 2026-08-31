@@ -1,0 +1,31 @@
+Project Structure Check:
+VS Code mein aapko src folder ke andar yeh files dikhengi:
+
+main.ts (Aapka entry point, jaise Express mein server.js ya app.js hota tha).
+
+app.module.ts (Main root module jahan sab chizen connect hoti hain).
+
+app.controller.ts (Main controller).
+
+app.service.ts (Main service).
+
+
+
+Menu ke liye Files Generate Karein
+Apne VS Code terminal mein yeh command run karein (agar server chal raha hai to chalne dein, naya terminal tab khol lein):
+in cmd type this to create files:
+nest g resource menu --no-spec
+
+
+
+twilio ka number :+1 762 385 1775
+
+url for twilio call:https://quick-pans-rule.loca.lt/ai-agent/incoming-call
+
+
+twiml bin url:https://handler.twilio.com/twiml/EH4dd3dda7c4fdaf0e2cf4deabdc8bc01b
+
+
+
+
+MERN stack mein aap mongoose.Schema use karte the, NestJS mein hum Decorators (@Prop, @Schema) use karte hain jo bohot simple hain.
