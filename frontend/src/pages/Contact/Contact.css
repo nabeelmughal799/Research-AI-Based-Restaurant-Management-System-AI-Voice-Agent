@@ -3,7 +3,7 @@
   background-color: #0c0e12;
   color: #e2e8f0;
   min-height: 100vh;
-  padding-bottom: 80px;
+  padding-bottom: 48px;
   font-family: 'Raleway', sans-serif;
 }
 
@@ -12,24 +12,24 @@
   background-image: linear-gradient(rgba(12, 14, 18, 0.85), rgba(12, 14, 18, 1)), url('/images/BBQ.jpg');
   background-size: cover;
   background-position: center;
-  padding: 120px 0 80px;
+  padding: 56px 0 36px;
   text-align: center;
   border-bottom: 1px solid rgba(212, 163, 115, 0.15);
 }
 
 .contact-hero h1 {
   font-family: 'Oswald', sans-serif;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
   text-transform: uppercase;
   color: #fff;
   font-weight: 700;
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .contact-hero p {
   color: #a0aec0;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 300;
   margin: 0;
 }

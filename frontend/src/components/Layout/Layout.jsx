@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from '../Navbar/Navbar';
+import AIAgentWidget from '../AIAgentWidget/AIAgentWidget';
 import './Layout.css';
 
 function Layout() {
@@ -9,6 +10,7 @@ function Layout() {
       <main className="main-content">
         <Outlet />
       </main>
+      <AIAgentWidget />
     </div>
   );
 }

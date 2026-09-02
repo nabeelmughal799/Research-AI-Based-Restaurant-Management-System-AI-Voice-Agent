@@ -15,12 +15,22 @@ function NavbarComponent() {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [userSession, setUserSession] = useState(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem('role') === 'admin');
   const [cartPulse, setCartPulse] = useState(false);
   const searchRef = useRef(null);
   const previousCartCount = useRef(0);
   const navigate = useNavigate();
   const { cartCount } = useCart();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Filter suggestions from shared menuData as user types
   function handleSearchInput(e) {
@@ -107,7 +117,7 @@ function NavbarComponent() {
   }, []);
 
   return (
-    <Navbar expand="lg" className="soup-navbar" fixed="top">
+    <Navbar expand="lg" className={`soup-navbar ${isScrolled ? 'soup-navbar--scrolled' : ''}`} fixed="top">
       <Container fluid className="navbar-container">
         {/* Logo */}
         <div className="navbar-logo-box">

@@ -1,22 +1,23 @@
 /* LandingPage.css — Full Dark Theme */
 .landing-page {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 76px);
   background-color: #0c0e12;
   display: block;
   font-family: 'Raleway', sans-serif;
 }
 
-/* ── Hero Section ──────────────────────────────────────────── */
+/* ── Hero Section (Fits full viewport height without scroll) ─ */
 .landing-hero {
   position: relative;
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 76px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 80px 24px;
+  padding: clamp(20px, 3.5vh, 40px) 24px clamp(16px, 2.5vh, 32px);
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 /* Animated background radial glow */
@@ -50,15 +51,15 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 36px;
+  gap: 8px;
+  margin-bottom: clamp(8px, 1.8vh, 18px);
   position: relative;
   z-index: 1;
 }
 
 .landing-circle {
-  width: 64px;
-  height: 64px;
+  width: clamp(40px, 5.5vh, 54px);
+  height: clamp(40px, 5.5vh, 54px);
   border: 2px solid #d4a373;
   border-radius: 50%;
   box-shadow: 0 0 20px rgba(212, 163, 115, 0.25), inset 0 0 20px rgba(212, 163, 115, 0.05);
@@ -69,7 +70,7 @@
 .landing-circle::after {
   content: '';
   position: absolute;
-  inset: 8px;
+  inset: 6px;
   border: 1px solid rgba(212, 163, 115, 0.4);
   border-radius: 50%;
 }
@@ -82,22 +83,22 @@
 .landing-brand {
   color: #fff;
   font-family: 'Oswald', sans-serif;
-  font-size: 1.75rem;
+  font-size: clamp(1.1rem, 2vh, 1.4rem);
   font-weight: 700;
-  letter-spacing: 5px;
+  letter-spacing: 4px;
   text-transform: uppercase;
 }
 
 .landing-title {
   position: relative;
   z-index: 1;
-  margin: 0 0 20px;
+  margin: 0 0 clamp(6px, 1.2vh, 12px);
   color: #fff;
   font-family: 'Oswald', sans-serif;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
   font-weight: 200;
   line-height: 1.15;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
@@ -109,12 +110,12 @@
 .landing-subtitle {
   position: relative;
   z-index: 1;
-  margin: 0 auto 44px;
-  max-width: 500px;
+  margin: 0 auto clamp(12px, 2vh, 22px);
+  max-width: 520px;
   color: #a0aec0;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
   font-weight: 300;
-  line-height: 1.75;
+  line-height: 1.55;
 }
 
 .landing-actions {
@@ -122,25 +123,25 @@
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
   justify-content: center;
-  margin-bottom: 36px;
+  margin-bottom: clamp(10px, 1.6vh, 18px);
 }
 
 .landing-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 180px;
-  padding: 14px 32px;
+  min-width: 160px;
+  padding: 10px 26px;
   font-family: 'Oswald', sans-serif;
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   text-decoration: none;
   text-transform: uppercase;
   border-radius: 4px;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
 .landing-btn--primary {
@@ -174,12 +175,12 @@
   position: relative;
   z-index: 1;
   color: #a0aec0;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .landing-menu-link:hover {
@@ -191,9 +192,9 @@
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 48px;
-  margin-top: 60px;
-  padding-top: 40px;
+  gap: clamp(20px, 3.5vw, 44px);
+  margin-top: clamp(14px, 2.2vh, 26px);
+  padding-top: clamp(12px, 1.8vh, 20px);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -203,33 +204,33 @@
 
 .stat-number {
   font-family: 'Oswald', sans-serif;
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
   font-weight: 700;
   color: #d4a373;
   display: block;
 }
 
 .stat-label {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #a0aec0;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-top: 4px;
+  letter-spacing: 0.8px;
+  margin-top: 2px;
 }
 
 /* ── Signature Section ─────────────────────────────────────── */
 .landing-biryani-section {
   background-color: #101216;
-  padding: 120px 0;
+  padding: 56px 0;
   border-top: 1px solid rgba(212, 163, 115, 0.08);
 }
 
 .landing-biryani-image {
   width: 100%;
-  height: clamp(300px, 45vw, 450px);
+  height: clamp(260px, 35vw, 380px);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(212, 163, 115, 0.1);
 }
 
@@ -251,34 +252,34 @@
   font-family: 'Oswald', sans-serif;
   color: #d4a373;
   text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 2.5px;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
   font-weight: 700;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .section-title {
   font-family: 'Oswald', sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   text-transform: uppercase;
   color: #fff;
   font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.1;
+  margin-bottom: 12px;
+  line-height: 1.15;
 }
 
 .section-desc {
   font-family: 'Raleway', sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.85;
+  font-size: 0.96rem;
+  line-height: 1.65;
   color: #a0aec0;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 /* ── Feature Row beneath Signature Section ─────────────────── */
 .landing-features {
   background-color: #0c0e12;
-  padding: 80px 0;
+  padding: 48px 0;
   border-top: 1px solid rgba(212, 163, 115, 0.08);
 }
 
@@ -286,9 +287,9 @@
   background-color: #14171d;
   border: 1px solid rgba(212, 163, 115, 0.08);
   border-radius: 12px;
-  padding: 30px 24px;
+  padding: 22px 20px;
   text-align: center;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
 .feature-card:hover {

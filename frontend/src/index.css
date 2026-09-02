@@ -24,9 +24,9 @@ img, video {
   display: block;
 }
 
-/* ── Typography Scale ────────────────────────────────────── */
+/* ── Typography Scale & Theme Variables ───────────────────── */
 :root {
-  --navbar-height: 80px;
+  --navbar-height: 76px;
   --font-primary: 'Raleway', sans-serif;
   --font-display: 'Oswald', sans-serif;
   --color-gold: #d4a373;
@@ -44,6 +44,41 @@ img, video {
 ::selection {
   background-color: rgba(212, 163, 115, 0.35);
   color: #fff;
+}
+
+/* ── Snappy Card / Box Entrance Animations (Fade + Scale ~300ms) ─ */
+@keyframes subtleFadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.feature-card,
+.step-card,
+.item-card,
+.menu-list-item,
+.menu-row,
+.stat-item,
+.contact-strip-item,
+.contact-form-section,
+.contact-map-section,
+.cfu-cart-card,
+.cfu-summary-card,
+.co-card,
+.order-summary,
+.atc-card,
+.auth-card,
+.admin-card,
+.home-basic__content-box,
+.home-basic__logo-box,
+.news-item,
+.animate-card-in {
+  animation: subtleFadeScaleIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ── Utility: Hide/Show at breakpoints ───────────────────── */
@@ -141,13 +176,8 @@ img, video {
 
 /* ── Layout — main content offset ───────────────────────── */
 .main-content {
-  margin-top: var(--navbar-height, 80px);
-}
-
-@media (max-width: 991px) {
-  .main-content {
-    margin-top: 0; /* navbar is not fixed on mobile, it stacks */
-  }
+  padding-top: var(--navbar-height, 74px);
+  min-height: 100vh;
 }
 
 /* ── Landing Page — Mobile ───────────────────────────────── */

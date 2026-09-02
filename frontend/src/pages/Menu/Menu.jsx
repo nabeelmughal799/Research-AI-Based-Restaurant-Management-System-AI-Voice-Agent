@@ -68,16 +68,11 @@ function Menu() {
               {menuData.map((cat) => (
                 <button
                   key={cat._id || cat.category}
-                  className={`list-group-item list-group-item-action text-uppercase text-white border-0 py-3 px-4 mb-2 ${
-                    activeCategory === cat.category ? 'active-category-btn' : 'inactive-category-btn'
+                  type="button"
+                  className={`category-btn ${
+                    activeCategory === cat.category ? 'category-btn--active' : 'category-btn--inactive'
                   }`}
                   onClick={() => setActiveCategory(cat.category)}
-                  style={{
-                    backgroundColor: activeCategory === cat.category ? '#c59d5f' : '#1a1a1a',
-                    borderLeft: activeCategory === cat.category ? '4px solid #fff' : 'none',
-                    fontWeight: 'bold',
-                    letterSpacing: '1px',
-                  }}
                 >
                   {cat.category}
                 </button>
@@ -87,38 +82,37 @@ function Menu() {
 
           <div className="col-md-9">
             {currentCategoryData ? (
-              <div className="category-content-pane p-4" style={{ backgroundColor: '#0d0d0d', borderRadius: '8px' }}>
-                <div className="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
-                  <h1 className="text-uppercase text-white m-0" style={{ letterSpacing: '2px', fontWeight: 'bold' }}>
+              <div className="category-content-pane">
+                <div className="category-header">
+                  <h2 className="category-title">
                     {currentCategoryData.category}
-                  </h1>
+                  </h2>
                   {currentCategoryData.image && (
                     <img
                       src={currentCategoryData.image}
                       alt={currentCategoryData.category}
-                      className="rounded-circle border border-warning"
-                      style={{ width: '70px', height: '70px', objectFit: 'cover' }}
+                      className="category-avatar"
                     />
                   )}
                 </div>
 
-                <div className="row">
+                <div className="row g-3">
                   {currentCategoryData.items && currentCategoryData.items.map((item, index) => {
                     const itemKey = item._id || `${currentCategoryData.category}-${item.name}-${index}`;
                     const selectedRating = Number(ratingsByItem[itemKey] ?? item.rating ?? 4.5);
                     const reviewCount = Number(reviewCountsByItem[itemKey] ?? item.totalReviews ?? 0);
 
                     return (
-                      <div className="col-12 mb-4" key={itemKey}>
-                        <div className="card item-card p-3 border-0" style={{ backgroundColor: '#141414', borderBottom: '1px solid #262626' }}>
+                      <div className="col-12" key={itemKey}>
+                        <div className="card item-card">
                           <div className="row align-items-center">
                             <div className="col-md-9">
-                              <h3 className="text-white text-uppercase mb-1" style={{ fontSize: '1.4rem', fontWeight: '600' }}>
+                              <h3 className="item-card-title">
                                 {item.name}
                               </h3>
-                              <p className="text-muted small mb-2">{item.description}</p>
+                              <p className="item-card-desc">{item.description}</p>
 
-                              <div className="menu-item-rating mb-2">
+                              <div className="menu-item-rating">
                                 {Array.from({ length: 5 }, (_, starIndex) => {
                                   const starValue = starIndex + 1;
                                   const isActive = selectedRating >= starValue;
@@ -135,18 +129,18 @@ function Menu() {
                                   );
                                 })}
                                 <span className="menu-rating-meta">
-                                  ({selectedRating.toFixed(1)}) • {reviewCount} reviews
+                                  ({selectedRating.toFixed(1)}) · {reviewCount} reviews
                                 </span>
                               </div>
                             </div>
 
                             <div className="col-md-3 text-md-end text-start mt-3 mt-md-0">
-                              <span className="d-block text-warning h4 mb-2" style={{ color: '#c59d5f', fontWeight: 'bold' }}>
-                                from Rs. {item.price}
+                              <span className="item-card-price">
+                                <span className="price-prefix">from</span> Rs. {item.price}
                               </span>
                               <button
-                                className="btn btn-outline-warning w-100 py-2 custom-cart-btn"
-                                style={{ border: '1px solid #c59d5f', color: '#fff', letterSpacing: '1px', fontWeight: '500' }}
+                                type="button"
+                                className="custom-cart-btn"
                                 onClick={() => addToCart({ ...item, qty: 1, price: Number(item.price) || 0 })}
                               >
                                 ADD TO CART
@@ -160,7 +154,7 @@ function Menu() {
                 </div>
               </div>
             ) : (
-              <div className="text-white text-center">No items found for this category.</div>
+              <div className="text-white text-center py-5">No items found for this category.</div>
             )}
           </div>
         </div>

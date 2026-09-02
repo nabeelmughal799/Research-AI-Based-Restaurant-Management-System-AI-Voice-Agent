@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import './CartForUser.css';
 import { useCart } from '../../context/CartContext';
@@ -10,15 +10,6 @@ function CartForUser() {
   const [deliveryMethod, setDeliveryMethod] = useState('Standard Delivery');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [deliveryFee, setDeliveryFee] = useState(0);
-  const [isVoiceRecording, setIsVoiceRecording] = useState(false);
-  const [isVoiceProcessing, setIsVoiceProcessing] = useState(false);
-  const [voiceSessionId, setVoiceSessionId] = useState('');
-  const [voiceTranscript, setVoiceTranscript] = useState('');
-  const [voiceAgentText, setVoiceAgentText] = useState('');
-  const [voiceAudioUrl, setVoiceAudioUrl] = useState('');
-  const [voiceError, setVoiceError] = useState('');
-  const mediaRecorderRef = useRef(null);
-  const audioChunksRef = useRef([]);
 
   // 📍 Pakistan ke cities ke mutabik Map Coordinates logic
   const getCoordinatesFromAddress = (address) => {
@@ -61,176 +52,6 @@ function CartForUser() {
       }
     }
   }, [deliveryMethod, deliveryAddress, cartItems]);
-
-  const handleDeliveryPriceCalculation = () => {
-    console.log('Active delivery choice:', deliveryMethod);
-  };
-
-  const base64ToBlob = (base64, mimeType = 'audio/mpeg') => {
-    const byteCharacters = atob(base64);
-    const byteArrays = [];
-
-    for (let offset = 0; offset < byteCharacters.length; offset += 1024) {
-      const slice = byteCharacters.slice(offset, offset + 1024);
-      const byteNumbers = new Array(slice.length);
-      for (let i = 0; i < slice.length; i += 1) {
-        byteNumbers[i] = slice.charCodeAt(i);
-      }
-      byteArrays.push(new Uint8Array(byteNumbers));
-    }
-
-    return new Blob(byteArrays, { type: mimeType });
-  };
-
-  const blobToBase64 = (blob) => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      if (typeof reader.result === 'string') {
-        const base64String = reader.result.split(',')[1];
-        resolve(base64String);
-      } else {
-        reject(new Error('Unable to convert audio blob to Base64.'));
-      }
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-
-  const playResponseAudio = async (audioBase64, audioMime = 'audio/mpeg') => {
-    if (!audioBase64) return;
-    const blob = base64ToBlob(audioBase64, audioMime);
-    const url = URL.createObjectURL(blob);
-    setVoiceAudioUrl(url);
-    const audio = new Audio(url);
-    audio.play().catch((err) => {
-      console.warn('Voice playback failed', err);
-    });
-  };
-
-  // Backend is running on localhost:3001
-  const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
-
-  const sendVoiceAgentPayload = async (audioBase64, mimeType) => {
-    setIsVoiceProcessing(true);
-    setVoiceError('');
-    setVoiceTranscript('');
-    setVoiceAgentText('');
-
-    try {
-      const response = await fetch(`${API_BASE}/orders/voice-agent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sessionId: voiceSessionId,
-          audioBase64,
-          mimeType,
-          provider: 'groq',
-        }),
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.errors?.join(', ') || data.message || 'Voice agent request failed');
-      }
-
-      setVoiceSessionId(data.sessionId || voiceSessionId);
-      setVoiceTranscript(data.transcript || '');
-      setVoiceAgentText(data.agentText || data.ai_response || '');
-      
-      // ✅ Yahan check karein ke kya order confirm ho gaya hai
-      if (data.orderConfirmed === true) {
-        alert(`Order placed successfully! \nAapka Order ID hai: ${data.orderId || 'N/A'}`);
-        // Optional: Cart clear karne ke liye
-        // window.location.reload(); 
-      }
-
-      if (data.audioBase64) {
-        await playResponseAudio(data.audioBase64, data.audioMimeType || 'audio/mpeg');
-      } else if (data.audio_url) {
-        setVoiceAudioUrl(data.audio_url);
-        const audio = new Audio(data.audio_url);
-        audio.play().catch(() => {});
-      }
-
-      if (data.errors?.length) {
-        setVoiceError(data.errors.join(' | '));
-      }
-    } catch (error) {
-      setVoiceError(error?.message || 'Voice agent failed.');
-    } finally {
-      setIsVoiceProcessing(false);
-    }
-  };
-
-  const stopVoiceRecording = () => {
-    const recorder = mediaRecorderRef.current;
-    if (recorder && recorder.state !== 'inactive') {
-      recorder.stop();
-    }
-    setIsVoiceRecording(false);
-  };
-
-  const startVoiceRecording = async () => {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setVoiceError('Microphone access is not supported by this browser.');
-      return;
-    }
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorderOptions = { mimeType: 'audio/webm;codecs=opus' };
-      const recorder = MediaRecorder.isTypeSupported(recorderOptions.mimeType)
-        ? new MediaRecorder(stream, recorderOptions)
-        : new MediaRecorder(stream);
-
-      audioChunksRef.current = [];
-      mediaRecorderRef.current = recorder;
-
-      recorder.ondataavailable = (event) => {
-        if (event.data?.size > 0) {
-          audioChunksRef.current.push(event.data);
-        }
-      };
-
-      recorder.onstop = async () => {
-        const recordedChunks = audioChunksRef.current.filter((chunk) => chunk && chunk.size > 0);
-        const blob = new Blob(recordedChunks, { type: recorder.mimeType || 'audio/webm' });
-
-        if (!blob.size) {
-          setVoiceError('No audio was captured. Please try again and speak clearly into the microphone.');
-          stream.getTracks().forEach((track) => track.stop());
-          audioChunksRef.current = [];
-          return;
-        }
-
-        try {
-          const base64String = await blobToBase64(blob);
-          await sendVoiceAgentPayload(base64String, blob.type || 'audio/webm;codecs=opus');
-        } catch (error) {
-          setVoiceError('Failed to convert audio to Base64. Please retry.');
-          console.error(error);
-        }
-
-        stream.getTracks().forEach((track) => track.stop());
-        audioChunksRef.current = [];
-      };
-
-      recorder.start();
-      setIsVoiceRecording(true);
-      setVoiceError('');
-    } catch (error) {
-      setVoiceError('Unable to access microphone. Please allow microphone permissions.');
-      console.error(error);
-    }
-  };
-
-  const handleVoiceAgentClick = () => {
-    if (isVoiceRecording) {
-      stopVoiceRecording();
-      return;
-    }
-    startVoiceRecording();
-  };
 
   const handleProceedToCheckout = () => {
     handleDeliveryPriceCalculation();
@@ -448,46 +269,6 @@ function CartForUser() {
                   </div>
                 </div>
               </aside>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="voice-agent-widget">
-        <button
-          type="button"
-          className={`voice-agent-button ${isVoiceRecording ? 'recording' : ''}`}
-          onClick={handleVoiceAgentClick}
-          aria-live="polite"
-        >
-          <i className={`bi ${isVoiceRecording ? 'bi-stop-circle-fill' : 'bi-mic-fill'}`} />
-          <span>{isVoiceRecording ? 'Stop Recording' : 'Call AI Order Agent'}</span>
-        </button>
-
-        <div className="voice-agent-bubble">
-          <div className="voice-agent-status">
-            {isVoiceProcessing && <span className="voice-agent-pulse">Listening...</span>}
-            {!isVoiceProcessing && isVoiceRecording && <span className="voice-agent-pulse">Recording…</span>}
-            {!isVoiceRecording && !isVoiceProcessing && <span>Tap to order by voice</span>}
-          </div>
-
-          {voiceTranscript && (
-            <div className="voice-agent-text-block">
-              <strong>Transcript:</strong>
-              <p>{voiceTranscript}</p>
-            </div>
-          )}
-
-          {voiceAgentText && (
-            <div className="voice-agent-text-block">
-              <strong>Agent:</strong>
-              <p>{voiceAgentText}</p>
-            </div>
-          )}
-
-          {voiceError && (
-            <div className="voice-agent-error">
-              <i className="bi bi-exclamation-triangle-fill" /> {voiceError}
             </div>
           )}
         </div>

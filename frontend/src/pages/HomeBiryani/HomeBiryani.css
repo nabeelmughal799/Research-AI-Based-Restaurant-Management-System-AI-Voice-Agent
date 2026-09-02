@@ -44,11 +44,12 @@
   }
 }
 
-/* HERO SECTION */
+/* HERO SECTION (Fits viewport height cleanly) */
 .section-main {
   position: relative;
-  height: 100vh;
-  min-height: 650px;
+  height: calc(100vh - 76px);
+  min-height: 520px;
+  max-height: calc(100vh - 76px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -88,12 +89,12 @@
 
 .display-2 {
   font-family: 'Oswald', sans-serif;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
   text-transform: uppercase;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.5px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .display-2 strong {
@@ -104,8 +105,9 @@
 .section-main h4.text-muted {
   font-family: 'Raleway', sans-serif;
   font-weight: 300;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
   color: #b0b0b0 !important;
+  margin-bottom: 1.5rem !important;
 }
 
 .btn-outline-primary {
@@ -117,9 +119,9 @@
   letter-spacing: 1px;
   text-transform: uppercase;
   border-radius: 30px !important;
-  padding: 14px 38px !important;
-  font-size: 0.95rem !important;
-  transition: all 0.3s ease !important;
+  padding: 10px 30px !important;
+  font-size: 0.9rem !important;
+  transition: all 0.25s ease !important;
   box-shadow: 0 4px 15px rgba(212, 163, 115, 0.15);
 }
 
@@ -132,7 +134,7 @@
 
 /* ABOUT SECTION */
 .section-about {
-  padding: clamp(60px, 10vw, 120px) 0;
+  padding: 56px 0;
   background-color: #fff;
 }
 
@@ -225,47 +227,47 @@
 
 /* STEPS SECTION */
 .section-steps {
-  padding: 90px 0;
+  padding: 50px 0;
   background-color: #1a1a1a;
   color: #fff;
 }
 
 .step-card {
-  padding: 20px clamp(10px, 3vw, 40px);
+  padding: 14px clamp(8px, 2vw, 24px);
 }
 
 .step-icon {
-  width: 72px;
-  height: 72px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background-color: rgba(212, 163, 115, 0.15);
   color: #d4a373;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
-  margin-bottom: 24px;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
 }
 
 .step-card h4 {
   font-family: 'Oswald', sans-serif;
   text-transform: uppercase;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.5px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .step-card p {
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.5;
   color: #a0a0a0 !important;
   margin: 0;
 }
 
 /* ORDER SECTION */
 .section-order {
-  padding: clamp(65px, 8vw, 110px) 0;
+  padding: 50px 0;
   background-color: #f8f9fa;
 }
 
@@ -285,12 +287,18 @@
   border-radius: 16px;
   padding: clamp(10px, 3vw, 25px);
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .menu-list-item {
-  padding: 28px clamp(12px, 3vw, 24px);
-  border-bottom: 1px dashed rgba(34, 34, 34, 0.08);
+  padding: 20px clamp(12px, 3vw, 24px);
+  border-bottom: 1px solid rgba(34, 34, 34, 0.06);
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.menu-list-item:hover {
+  background-color: rgba(212, 163, 115, 0.04);
 }
 
 .menu-list-item:last-child {
@@ -299,22 +307,23 @@
 
 .menu-list-item h5 {
   font-family: 'Oswald', sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   text-transform: uppercase;
-  color: #222;
+  color: #1a1a1a;
   font-weight: 700;
   letter-spacing: 0.5px;
+  margin-bottom: 4px;
 }
 
 .menu-list-item span.text-muted {
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.5;
   color: #666 !important;
 }
 
 .price-tag {
   font-family: 'Oswald', sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #d4a373;
 }
@@ -325,23 +334,23 @@
 }
 
 .menu-list-item .btn-outline-secondary {
-  border: 2px solid #222 !important;
+  border: 1px solid #1a1a1a !important;
   background-color: transparent !important;
-  color: #222 !important;
-  border-radius: 30px !important;
-  padding: 8px 22px !important;
+  color: #1a1a1a !important;
+  border-radius: 6px !important;
+  padding: 6px 18px !important;
   font-family: 'Oswald', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.82rem;
   letter-spacing: 0.5px;
-  transition: all 0.25s ease !important;
-  box-shadow: none;
+  transition: all 0.2s ease !important;
 }
 
 .menu-list-item .btn-outline-secondary:hover {
-  background-color: #222 !important;
-  color: #fff !important;
+  background-color: #d4a373 !important;
+  border-color: #d4a373 !important;
+  color: #0c0e12 !important;
   transform: translateY(-1px);
 }
 
